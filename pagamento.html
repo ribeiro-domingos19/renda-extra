@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pagamento | Mentoria TimeBucks</title>
+  <style>
+    :root { 
+      --primary: #203a43; 
+      --secondary: #25d366; 
+      --bg: #f4f7f6; 
+      --blue: #4a90e2;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+    body { background: var(--bg); color: #333; }
+
+    header { background: var(--primary); color: #fff; padding: 40px 20px; text-align: center; }
+    
+    .container { max-width: 600px; margin: -30px auto 40px; padding: 0 20px; }
+
+    .card { background: #fff; padding: 30px; border-radius: 15px; box-shadow: 0 10px 30px rgba(0,0,0,0.1); margin-bottom: 20px; }
+    
+    .price-box { text-align: center; border-bottom: 2px dashed #eee; margin-bottom: 25px; padding-bottom: 20px; }
+    .price-box h2 { font-size: 2.2rem; color: var(--secondary); }
+
+    .payment-method { margin-bottom: 25px; }
+    
+    /* Layout para alinhar ícone e texto */
+    .method-header { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+    .method-header img { height: 50px; width: auto; border-radius: 4px; object-fit: contain; }
+    .label { font-weight: bold; font-size: 0.95rem; color: var(--primary); }
+
+    .copy-group { 
+      display: flex; 
+      gap: 10px; 
+      background: #f8f9fa; 
+      padding: 12px; 
+      border-radius: 10px; 
+      border: 1px solid #dee2e6; 
+      align-items: center; 
+    }
+    .copy-group input { 
+      flex: 1; 
+      border: none; 
+      background: transparent; 
+      font-size: 1.1rem; 
+      font-weight: 700; 
+      color: #333; 
+      outline: none; 
+    }
+    
+    .btn-copy { 
+      background: var(--blue); 
+      color: white; 
+      border: none; 
+      padding: 8px 16px; 
+      border-radius: 6px; 
+      cursor: pointer; 
+      font-size: 0.85rem; 
+      font-weight: 600;
+      transition: 0.2s; 
+    }
+    .btn-copy:hover { background: #357bd8; transform: scale(1.05); }
+
+    .whatsapp-btn { 
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      background: var(--secondary); 
+      color: #fff; 
+      padding: 18px; 
+      border-radius: 12px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      margin-top: 20px;
+      transition: 0.3s;
+      box-shadow: 0 4px 12px rgba(37, 211, 102, 0.2);
+    }
+    
+    .whatsapp-btn:hover { filter: brightness(0.95); transform: translateY(-2px); }
+
+    .toast { 
+      position: fixed; 
+      bottom: 20px; 
+      left: 50%; 
+      transform: translateX(-50%); 
+      background: #333; 
+      color: white; 
+      padding: 12px 25px; 
+      border-radius: 50px; 
+      font-size: 0.9rem; 
+      display: none; 
+      z-index: 1000;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Pagamento Seguro</h1>
+  <p>Escolha um método e finalize sua inscrição</p>
+</header>
+
+<div class="container">
+	<a href="index.html" style="text-align: center; font-size: 1.2rem; text-decoration: none; margin-bottom: 8px; display: inline-block; color: #fff">⬅️Voltar</a>
+  <div class="card">
+    <div class="price-box">
+      <small>Valor do Investimento</small>
+      <h2>1.500,00 Kz</h2>
+    </div>
+
+    <div class="payment-method">
+      <div class="method-header">
+        <img src="express.jpeg" alt="Express">
+        <span class="label">Pagamento via Express (Telemóvel)</span>
+      </div>
+      <div class="copy-group">
+        <input type="text" value="921481330" readonly>
+        <button class="btn-copy" onclick="copyText('921481330')">Copiar Nº</button>
+      </div>
+    </div>
+
+    <div class="payment-method">
+      <div class="method-header">
+        <img src="express.jpeg" alt="Referência">
+        <span class="label">Entidade (10116)</span>
+      </div>
+      <div class="copy-group">
+        <input type="text" value="921481330" readonly>
+        <button class="btn-copy" onclick="copyText('10116')">Copiar Entidade</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" style="text-align: center;">
+    <h3>Pronto para começar?</h3>
+    <p style="color: #666; font-size: 0.9rem; margin: 10px 0 20px;">Após o pagamento, envie o comprovativo para liberação imediata do seu acesso.</p>
+    
+    <a href="https://wa.me/244955585363?text=Olá!%20Fiz%20o%20pagamento%20da%20Mentoria%20(1500kz).%20Segue%20o%20comprovativo." class="whatsapp-btn" target="_blank">
+      <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" alt="WhatsApp">
+      Enviar Comprovativo Agora
+    </a>
+  </div>
+</div>
+
+<div id="toast" class="toast">✓ Copiado para a área de transferência!</div>
+
+<script>
+  function copyText(text) {
+    navigator.clipboard.writeText(text).then(() => {
+      const toast = document.getElementById('toast');
+      toast.style.display = 'block';
+      setTimeout(() => { toast.style.display = 'none'; }, 2500);
+    });
+  }
+</script>
+
+</body>
+</html>
+
