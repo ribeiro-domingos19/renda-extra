@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Pagamento | Mentoria TimeBucks</title>
+  <title>Pagamento | Mentoria 3 em 1</title>
   <style>
     :root { 
       --primary: #203a43; 
@@ -114,7 +114,7 @@
     <div class="payment-method">
       <div class="method-header">
         <img src="express.jpeg" alt="Express">
-        <span class="label">Pagamento via Express (Telemóvel)</span>
+        <span class="label">Pagamento via Express</span>
       </div>
       <div class="copy-group">
         <input type="text" value="921481330" readonly>
@@ -125,7 +125,7 @@
     <div class="payment-method">
       <div class="method-header">
         <img src="express.jpeg" alt="Referência">
-        <span class="label">Entidade (10116)</span>
+        <span class="label">Pagamento por referencia | Entidade (10116)</span>
       </div>
       <div class="copy-group">
         <input type="text" value="921481330" readonly>
@@ -137,10 +137,12 @@
   <div class="card" style="text-align: center;">
     <h3>Pronto para começar?</h3>
     <p style="color: #666; font-size: 0.9rem; margin: 10px 0 20px;">Após o pagamento, envie o comprovativo para liberação imediata do seu acesso.</p>
-    
-    <a href="https://wa.me/244955585363?text=Olá!%20Fiz%20o%20pagamento%20da%20Mentoria%20(1500kz).%20Segue%20o%20comprovativo." class="whatsapp-btn" target="_blank">
+
+    <!--- <button onclick="pagar()">Pagar Agora</button> --!>
+
+    <a href="https://wa.me/244955585363?text=Olá!%20quero%20o%20ter%20acesso%20da%20Mentoria%20(1500kz)." class="whatsapp-btn" target="_blank">
       <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" width="20" alt="WhatsApp">
-      Enviar Comprovativo Agora
+      Acessar Agora 
     </a>
   </div>
 </div>
@@ -155,6 +157,49 @@
       setTimeout(() => { toast.style.display = 'none'; }, 2500);
     });
   }
+
+/* async function pagar() {
+  const btn = document.querySelector('button[onclick="pagar()"]');
+  btn.innerText = "⏳ Comunicando...";
+  btn.disabled = true;
+
+  console.log("Enviando requisição para /api/criar-pagamento...");
+
+  try {
+    // Adicionamos um tempo limite (timeout) de 15 segundos
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 15000);
+
+    const res = await fetch('/api/criar-pagamento', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      signal: controller.signal
+    });
+
+    clearTimeout(timeoutId);
+    console.log("Status da resposta:", res.status);
+
+    const data = await res.json();
+    console.log("Dados recebidos:", data);
+
+    if (data.entity && data.reference) {
+      alert(`✅ SUCESSO!\n\nEntidade: ${data.entity}\nReferência: ${data.reference}\nValor: ${data.amount} Kz`);
+      // Atualiza os inputs na tela
+      document.querySelectorAll('.copy-group input')[0].value = data.reference;
+      document.querySelectorAll('.copy-group input')[1].value = data.entity;
+      btn.innerText = "Pagamento Gerado";
+    } else {
+      throw new Error(data.error || "A API não retornou Entidade/Referência");
+    }
+
+  } catch (err) {
+    console.error("Erro capturado:", err);
+    alert("❌ FALHA: " + (err.name === 'AbortError' ? "Tempo esgotado. Verifique sua internet." : err.message));
+    btn.innerText = "Pagar Agora";
+    btn.disabled = false;
+  }
+} 
+*/
 </script>
 
 </body>
